@@ -1,4 +1,4 @@
-const CACHE = "daily-tasks-v2";
+const CACHE = "daily-tasks-v3";
 const FILES = [
   "./",
   "./index.html",
@@ -12,7 +12,13 @@ const FILES = [
 self.addEventListener("install", function (event) {
   event.waitUntil(
     caches.open(CACHE).then(function (cache) {
-      return cache.addAll(FILES);
+      return Promise.all(
+        FILES.map(function (file) {
+          return fetch(new Request(file, { cache: "reload" })).then(function (response) {
+            return cache.put(file, response);
+          });
+        })
+      );
     })
   );
   self.skipWaiting();
@@ -38,13 +44,18 @@ self.addEventListener("activate", function (event) {
 self.addEventListener("fetch", function (event) {
   if (event.request.method !== "GET") return;
   event.respondWith(
-    caches.match(event.request).then(function (cached) {
-      return (
-        cached ||
-        fetch(event.request).catch(function () {
-          return caches.match("./index.html");
-        })
-      );
-    })
+    fetch(event.request)
+      .then(function (response) {
+        const copy = response.clone();
+        caches.open(CACHE).then(function (cache) {
+          cache.put(event.request, copy);
+        });
+        return response;
+      })
+      .catch(function () {
+        return caches.match(event.request).then(function (cached) {
+          return cached || caches.match("./index.html");
+        });
+      })
   );
 });
