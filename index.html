@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta id="themeMeta" name="theme-color" content="#e4e4e6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Daily Tasks">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>Daily Tasks</title>
+</head>
+<body>
+<div class="app">
+<nav class="nav">
+<div class="brand"><span class="logo"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Daily Tasks</b></div>
+<a class="on" href="#home"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Dashboard</span></a>
+<a href="#tasks"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span>Tasks</span></a>
+<a href="#stats"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg><span>Stats</span></a>
+</nav>
+
+<main id="home">
+<header class="top">
+<div>
+<h1 id="hello">Hello!</h1>
+<p id="today" class="mute"></p>
+</div>
+<div class="actions">
+<button id="install" class="pill ghost" type="button" hidden>Install</button>
+<button id="addTop" class="pill dark" type="button">New task</button>
+<button id="theme" class="round" type="button" aria-label="Switch light or dark mode">
+<svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+<svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>
+</button>
+</div>
+</header>
+
+<section class="grid" id="stats">
+<article class="card hero">
+<h2>Overall information</h2>
+<div class="big">
+<div><b id="allDone">0</b><span>tasks done<br>all time</span></div>
+<div><b id="allPending">0</b><span>tasks<br>pending</span></div>
+</div>
+<div class="boxes">
+<div class="box"><b id="bTotal">0</b><span>Today</span></div>
+<div class="box"><b id="bOpen">0</b><span>To do</span></div>
+<div class="box"><b id="bDone">0</b><span>Done</span></div>
+</div>
+</article>
+
+<article class="card">
+<div class="head"><h2>Weekly progress</h2><span id="weekTotal" class="mute"></span></div>
+<div id="chart"></div>
+<div id="days" class="days"></div>
+</article>
+
+<article class="card">
+<h2>Month progress</h2>
+<div class="monthRow">
+<div id="ring" class="ring"><span id="ringText">0%</span></div>
+<ul class="legend">
+<li><i></i>Done <b id="mDone">0</b></li>
+<li><i class="b"></i>Pending <b id="mOpen">0</b></li>
+</ul>
+</div>
+<button id="export" class="pill dark full" type="button">Export backup</button>
+</article>
+
+<article class="card wide" id="tasks">
+<div class="head">
+<h2>Tasks</h2>
+<div class="dayNav">
+<button id="prev" class="round sm" type="button" aria-label="Previous day">&lsaquo;</button>
+<span id="dayLabel"></span>
+<button id="next" class="round sm" type="button" aria-label="Next day">&rsaquo;</button>
+</div>
+</div>
+<div id="list" class="tasks"></div>
+</article>
+</section>
+</main>
+</div>
+
+<dialog id="dlg">
+<form id="form">
+<h2>New task</h2>
+<label>Title<input id="fTitle" type="text" autocomplete="off" required></label>
+<div class="two">
+<label>Date<input id="fDate" type="date" required></label>
+<label>Time<input id="fTime" type="time"></label>
+</div>
+<label>Note<input id="fNote" type="text" autocomplete="off"></label>
+<div class="two">
+<button class="pill ghost" type="button" id="cancel">Cancel</button>
+<button class="pill dark" type="submit">Add task</button>
+</div>
+</form>
+</dialog>
+
+<dialog id="hint">
+<h2>Install on iPhone</h2>
+<p>Tap the Share button in Safari, then choose Add to Home Screen.</p>
+<button class="pill dark full" type="button" id="hintOk">Got it</button>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
