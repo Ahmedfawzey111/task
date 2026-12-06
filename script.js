@@ -229,6 +229,12 @@ $("form").addEventListener("submit", function (e) {
   update();
 });
 
+["dlg", "hint"].forEach(function (id) {
+  $(id).addEventListener("click", function (e) {
+    if (e.target === $(id)) $(id).close();
+  });
+});
+
 $("cancel").addEventListener("click", function () {
   $("dlg").close();
 });

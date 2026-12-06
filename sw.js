@@ -1,4 +1,4 @@
-const CACHE = "daily-tasks-v1";
+const CACHE = "daily-tasks-v2";
 const FILES = [
   "./",
   "./index.html",
